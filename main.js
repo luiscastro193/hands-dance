@@ -78,10 +78,10 @@ drawObjects.push(hands);
 
 let randomColor = () => `oklab(${Math.random()} ${Math.random() - .5} ${Math.random() - .5})`;
 
-import('https://colorjs.io/dist/color.min.js').then(module => {
+import('https://cdn.jsdelivr.net/npm/colorjs.io/+esm').then(module => {
 	randomColor = () => {
 		return new module.default('oklab', [Math.random(), Math.random() - .5, Math.random() - .5])
-			.toGamut({space: gamut, method: 'css'}).toString({inGamut: false});
+			.toGamut({space: gamut}).toString();
 	};
 });
 
